@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  /* Travertine — warm stone neutrals, the base of Roman architecture */
+  --color-travertine: #f2ede2;
+  --color-travertine-soft: #faf7f0;
+  --color-paper: #fffdf9;
+
+  /* Ink — near-black with a green undertone instead of true black */
+  --color-ink: #1e2420;
+  --color-ink-soft: #4a4f47;
+
+  /* Patina — aged bronze/verdigris, the signature accent (St. Peter's dome, Roman statuary) */
+  --color-patina: #3b6a5b;
+  --color-patina-dark: #294b40;
+  --color-patina-light: #d9e6df;
+
+  /* Terracotta — used sparingly, only for emergency/urgency moments */
+  --color-terracotta: #b5533c;
+  --color-terracotta-dark: #8f3f2c;
+  --color-terracotta-light: #f3ded7;
+
+  /* Stone — muted text, borders, dividers */
+  --color-stone: #8c8578;
+  --color-stone-light: #e3ddce;
+}
+
+@theme inline {
+  --color-travertine: var(--color-travertine);
+  --color-travertine-soft: var(--color-travertine-soft);
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-patina: var(--color-patina);
+  --color-patina-dark: var(--color-patina-dark);
+  --color-patina-light: var(--color-patina-light);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-dark: var(--color-terracotta-dark);
+  --color-terracotta-light: var(--color-terracotta-light);
+  --color-stone: var(--color-stone);
+  --color-stone-light: var(--color-stone-light);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+body {
+  background: var(--color-travertine);
+  color: var(--color-ink);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes pulse-line {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.pulse-draw {
+  stroke-dasharray: 1000;
+  animation: pulse-line 2.6s ease-out forwards;
+}
+
+html {
+  scroll-behavior: smooth;
+}
